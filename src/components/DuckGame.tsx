@@ -211,14 +211,19 @@ export const DuckGame: React.FC = () => {
     playChime(520, 0.08, 'triangle', soundOn);
     setSlots((prev) => {
       const next = [...prev];
-      // Prevent duplicate module by removing it if already placed elsewhere
       const existingIdx = next.indexOf(modId);
       if (existingIdx !== -1) next[existingIdx] = null;
       next[activeSlot] = modId;
+
+      // Auto-select next empty slot for effortless flow
+      const nextEmpty = next.findIndex((s, i) => s === null && i !== activeSlot);
+      if (nextEmpty !== -1) {
+        setActiveSlot(nextEmpty);
+      } else {
+        setActiveSlot((activeSlot + 1) % 3);
+      }
       return next;
     });
-    // Advance active slot to next empty slot if available
-    setActiveSlot((curr) => (curr + 1) % 3);
     setPacketResults([]);
     setStepIndex(-1);
   };
@@ -423,8 +428,15 @@ export const DuckGame: React.FC = () => {
 
         {/* 3 Interactive Pipeline Slots */}
         <div className="mt-6">
-          <div className="mb-2 font-mono-code text-[11px] font-bold uppercase tracking-wider text-[#6F5E54]">
-            Your Backend Pipeline (Click a slot, then pick a module below)
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono-code text-[11px] font-bold uppercase tracking-wider text-[#6F5E54]">
+              Your Backend Pipeline (Click a slot, then pick a module below)
+            </span>
+            {running && (
+              <span className="animate-pulse rounded-full bg-[#FDE68A] px-3 py-0.5 font-mono-code text-[11px] font-bold text-[#3B2F28]">
+                ● Routing Packet → {stepIndex < 3 ? `Stage 0${stepIndex + 1}` : 'Output'}
+              </span>
+            )}
           </div>
 
           <div className="grid items-center gap-3 md:grid-cols-11">
@@ -568,7 +580,18 @@ export const DuckGame: React.FC = () => {
 
       {/* Unlocked Verified Architecture Cards */}
       {wonLevels.length > 0 && (
-        <div className="space-y-3">
+        <div className="space-y-4">
+          {wonLevels.length === LEVELS.length && (
+            <div className="animate-pop-in rounded-3xl border-2 border-[#4A3B32] bg-[#CFE3C3] p-5 text-center shadow-[0_5px_0_rgba(74,59,50,0.1)]">
+              <div className="font-display text-xl font-bold text-[#3B2F28]">
+                🎉 Master Architect! All {LEVELS.length} Production Systems Solved!
+              </div>
+              <p className="mt-1 text-sm text-[#3B2F28]">
+                You just routed FinSight, Elite, and Tool Radar the exact way Kavitha designed them in production.
+              </p>
+            </div>
+          )}
+
           <h3 className="font-display text-xl font-bold text-[#3B2F28]">
             Unlocked System Architectures ({wonLevels.length}/{LEVELS.length})
           </h3>

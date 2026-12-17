@@ -4,8 +4,6 @@ import {
   BookOpen,
   Briefcase,
   Check,
-  ChevronLeft,
-  ChevronRight,
   Clock,
   Copy,
   FileDown,
@@ -31,10 +29,10 @@ interface LittleWorldProps {
 type HotspotId = 'pond' | 'duck' | 'cottage' | 'meadow';
 
 const DUCK_SPEECHES = [
-  "Quack! Welcome to Kavitha's desk — click any landmark out the window!",
-  'FinSight’s PostgreSQL queries run ~40% faster now.',
-  '20+ async FastAPI endpoints, built end-to-end.',
-  'Azure OpenAI + RAG cut manual analysis by ~65%!',
+  "Quack! Click any landmark outside the window — or try my Dispatch Desk game!",
+  'FinSight’s PostgreSQL queries run ~40% faster after our schema redesign.',
+  '20+ async FastAPI endpoints, built and owned end-to-end.',
+  'Azure OpenAI + RAG cut manual KPI analysis by ~65%!',
 ];
 
 const MOOD_FILTER: Record<SkyMood, string> = {
@@ -43,40 +41,13 @@ const MOOD_FILTER: Record<SkyMood, string> = {
   night: 'brightness-[0.82] saturate-90 hue-rotate-[12deg]',
 };
 
-const BRAND_SLIDES = [
-  {
-    tag: '01 · ARCHITECTURE',
-    title: 'Sole Architect of FinSight',
-    metric: '20+ REST APIs · 50+ Concurrent Users',
-    body: 'Designed the async FastAPI + SQLAlchemy backend and redesigned the PostgreSQL schema across 6 Lines of Business — winning Champion of the Month & Project of the Quarter.',
-    bg: 'bg-[#FFF3F6]',
-    accent: 'bg-[#FFB5C8]',
-  },
-  {
-    tag: '02 · PERFORMANCE & AI',
-    title: '~40% Faster Queries & RAG Insights',
-    metric: '~65% Less Manual Analysis',
-    body: 'Combined PostgreSQL query tuning with Azure OpenAI + Retrieval-Augmented Generation (RAG) to auto-generate executive KPI insights in seconds.',
-    bg: 'bg-[#FFFBEB]',
-    accent: 'bg-[#FDE68A]',
-  },
-  {
-    tag: '03 · SCALE & CRAFT',
-    title: 'Enterprise Systems Built to Last',
-    metric: '200+ Employees on Elite · ~50% Faster Reports',
-    body: 'From multi-level approval hierarchies (Elite) to fleet Total Cost of Ownership engines (FCATT) and Docker/AWS CI/CD pipelines (Tool Radar).',
-    bg: 'bg-[#F0F8FF]',
-    accent: 'bg-[#BAE0FF]',
-  },
-];
-
 const MARQUEE_ITEMS = [
   'Python & FastAPI',
-  'PostgreSQL Optimization (~40% faster)',
-  'Azure OpenAI & RAG (~65% less manual work)',
-  'Sole Architect of FinSight',
-  '200+ Employees on Elite',
+  'PostgreSQL Optimization',
+  'Azure OpenAI & RAG',
+  'Role-Based Access Control (RBAC)',
   'Docker · AWS · GitHub Actions',
+  'React · Next.js · TypeScript',
   '9.36 CGPA · BIT Bengaluru',
 ];
 
@@ -87,21 +58,12 @@ export const LittleWorld: React.FC<LittleWorldProps> = ({ onNavigate, skyMood })
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [toastCount, setToastCount] = useState(0);
   const [showToastPop, setShowToastPop] = useState(false);
-  const [slideIdx, setSlideIdx] = useState(0);
   const [clockText, setClockText] = useState(() =>
     new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
   );
 
   const deskReveal = useReveal(0.1);
-  const slidesReveal = useReveal(0.1);
   const cardsReveal = useReveal(0.1);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setSlideIdx((prev) => (prev + 1) % BRAND_SLIDES.length);
-    }, 5500);
-    return () => clearInterval(timer);
-  }, []);
 
   useEffect(() => {
     const clockTimer = setInterval(() => {
@@ -131,14 +93,14 @@ export const LittleWorld: React.FC<LittleWorldProps> = ({ onNavigate, skyMood })
   };
 
   return (
-    <div className="space-y-10 pb-16">
+    <div className="space-y-9 pb-16">
       {/* 1. COZY ROOM & WINDOW OVERLOOKING KAVITHA'S MEADOW */}
-      <section className="bg-gingham-frame relative rounded-[34px] border-2 border-[#4A3B32] p-4 shadow-[0_8px_0_rgba(74,59,50,0.1)] sm:p-6">
-        {/* Room Header Bar: Live Desk Clock + Window Label */}
+      <section className="bg-gingham-frame relative rounded-[34px] border-2 border-[#4A3B32] p-3.5 shadow-[0_8px_0_rgba(74,59,50,0.1)] sm:p-6">
+        {/* Room Header Bar */}
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#4A3B32] bg-[#FFFDF7] px-3 py-1 font-mono-code text-[11px] font-bold text-[#3B2F28]">
-            <span>🪟 KAVITHA’S DESK WINDOW</span>
-            <span className="text-[#6F5E54]">· {discovered.size}/4 landmarks</span>
+            <span>KAVITHA’S DESK WINDOW</span>
+            <span className="text-[#6F5E54]">· {discovered.size}/4 explored</span>
           </div>
 
           <div className="inline-flex items-center gap-1.5 rounded-full border border-[#4A3B32] bg-[#FFE8EF] px-3 py-1 font-mono-code text-xs font-bold text-[#3B2F28]">
@@ -149,78 +111,85 @@ export const LittleWorld: React.FC<LittleWorldProps> = ({ onNavigate, skyMood })
 
         {/* Rounded Window Frame */}
         <div className="relative overflow-hidden rounded-[26px] border-[3px] border-[#4A3B32] bg-[#FAF6EB]">
-          {/* Hanging Bunny Keychain on Window Corner */}
+          {/* Hanging Bunny Keychain */}
           <div className="pointer-events-none absolute left-3 top-2 z-20 hidden sm:block animate-float-slow">
-            <BunnyKeychainSvg size={44} />
+            <BunnyKeychainSvg size={42} />
           </div>
 
-          <div className="relative aspect-[16/9] w-full min-h-[320px] max-h-[520px] overflow-hidden">
+          <div className="relative aspect-[16/9] w-full min-h-[300px] max-h-[500px] overflow-hidden">
             <img
               src="/images/hero-meadow.jpg"
               alt="Window overlooking Kavitha's illustrated pastel meadow"
               className={`h-full w-full object-cover object-center transition duration-700 ${MOOD_FILTER[skyMood]}`}
             />
 
-            {/* Soft top-center title floating in the sky */}
-            <div className="pointer-events-none absolute inset-x-0 top-5 flex flex-col items-center px-4 text-center sm:top-7">
-              <span className="rounded-full border border-[#4A3B32]/30 bg-[#FFFDF7]/90 px-3.5 py-1 font-mono-code text-[11px] font-semibold tracking-wide text-[#4A3B32] backdrop-blur-sm">
+            {/* Soft top-center title floating cleanly in the sky */}
+            <div className="pointer-events-none absolute inset-x-0 top-4 flex flex-col items-center px-4 text-center sm:top-6">
+              <span className="rounded-full border border-[#4A3B32]/25 bg-[#FFFDF7]/92 px-3.5 py-0.5 font-mono-code text-[10px] font-semibold tracking-wide text-[#4A3B32] backdrop-blur-sm sm:text-[11px]">
                 B KAVITHA · BACKEND & FULL STACK ENGINEER
               </span>
-              <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#3B2F28] drop-shadow-[0_2px_0_rgba(255,253,247,0.95)] sm:text-5xl">
+              <h1 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-[#3B2F28] drop-shadow-[0_2px_0_rgba(255,253,247,0.95)] sm:text-5xl">
                 A Little World of Mine
               </h1>
-              <p className="mt-1 font-hand text-base text-[#4A3B32] drop-shadow-[0_1px_0_rgba(255,253,247,0.95)] sm:text-xl">
-                Click the pond, cottage, duck, or meadow outside the window
+              <p className="mt-0.5 hidden font-hand text-lg text-[#4A3B32] drop-shadow-[0_1px_0_rgba(255,253,247,0.95)] sm:block">
+                Click any landmark outside the window to inspect Kavitha’s craft
               </p>
             </div>
 
             {/* Speech bubble above Kavi the Duck */}
             {activeHotspot === 'duck' && (
-              <div className="animate-pop-in pointer-events-none absolute bottom-[36%] left-1/2 z-20 -translate-x-1/2 rounded-2xl border-2 border-[#4A3B32] bg-[#FFFDF7] px-4 py-2 text-center font-hand text-sm font-bold text-[#3B2F28] shadow-[0_3px_0_#4A3B32] sm:text-base">
+              <div className="animate-pop-in pointer-events-none absolute bottom-[36%] left-1/2 z-20 w-max max-w-[85%] -translate-x-1/2 rounded-2xl border-2 border-[#4A3B32] bg-[#FFFDF7] px-4 py-2 text-center font-hand text-sm font-bold text-[#3B2F28] shadow-[0_3px_0_#4A3B32] sm:text-base">
                 {DUCK_SPEECHES[duckSpeechIdx]}
               </div>
             )}
 
-            {/* Interactive Hotspots */}
-            <button
-              type="button"
-              onClick={() => selectHotspot('pond')}
-              className={`absolute bottom-[24%] left-[15%] z-10 cursor-pointer rounded-full border-2 border-[#4A3B32] px-3 py-1 font-display text-xs font-semibold shadow-[0_3px_0_rgba(74,59,50,0.2)] transition hover:scale-105 ${
-                activeHotspot === 'pond' ? 'bg-[#BAE0FF]' : 'bg-[#FFFDF7]/95'
-              }`}
-            >
-              The Pond
-            </button>
-
-            <button
-              type="button"
-              onClick={() => selectHotspot('duck')}
-              className={`animate-soft-pulse absolute bottom-[10%] left-1/2 z-10 -translate-x-1/2 cursor-pointer rounded-full border-2 border-[#4A3B32] px-3.5 py-1 font-display text-xs font-semibold shadow-[0_3px_0_rgba(74,59,50,0.2)] transition hover:scale-105 ${
-                activeHotspot === 'duck' ? 'bg-[#FDE68A]' : 'bg-[#FFFDF7]/95'
-              }`}
-            >
-              Kavi the Duck
-            </button>
-
-            <button
-              type="button"
-              onClick={() => selectHotspot('cottage')}
-              className={`absolute right-[13%] top-[36%] z-10 cursor-pointer rounded-full border-2 border-[#4A3B32] px-3 py-1 font-display text-xs font-semibold shadow-[0_3px_0_rgba(74,59,50,0.2)] transition hover:scale-105 ${
-                activeHotspot === 'cottage' ? 'bg-[#FFB5C8]' : 'bg-[#FFFDF7]/95'
-              }`}
-            >
-              Cozy Cottage
-            </button>
-
-            <button
-              type="button"
-              onClick={() => selectHotspot('meadow')}
-              className={`absolute bottom-[14%] right-[12%] z-10 cursor-pointer rounded-full border-2 border-[#4A3B32] px-3 py-1 font-display text-xs font-semibold shadow-[0_3px_0_rgba(74,59,50,0.2)] transition hover:scale-105 ${
-                activeHotspot === 'meadow' ? 'bg-[#CFE3C3]' : 'bg-[#FFFDF7]/95'
-              }`}
-            >
-              Tech Meadow
-            </button>
+            {/* Interactive Map Pin Hotspots */}
+            {[
+              {
+                id: 'pond' as HotspotId,
+                label: 'The Pond',
+                pos: 'bottom-[24%] left-[12%] sm:left-[15%]',
+                activeBg: 'bg-[#BAE0FF]',
+              },
+              {
+                id: 'duck' as HotspotId,
+                label: 'Kavi the Duck',
+                pos: 'bottom-[9%] left-1/2 -translate-x-1/2',
+                activeBg: 'bg-[#FDE68A]',
+              },
+              {
+                id: 'cottage' as HotspotId,
+                label: 'Cozy Cottage',
+                pos: 'right-[10%] top-[36%] sm:right-[13%]',
+                activeBg: 'bg-[#FFB5C8]',
+              },
+              {
+                id: 'meadow' as HotspotId,
+                label: 'Tech Meadow',
+                pos: 'bottom-[14%] right-[8%] sm:right-[12%]',
+                activeBg: 'bg-[#CFE3C3]',
+              },
+            ].map((pin) => {
+              const isActive = activeHotspot === pin.id;
+              const isSeen = discovered.has(pin.id);
+              return (
+                <button
+                  key={pin.id}
+                  type="button"
+                  onClick={() => selectHotspot(pin.id)}
+                  className={`absolute ${pin.pos} z-10 inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-[#4A3B32] px-3 py-1 font-display text-[11px] font-semibold shadow-[0_3px_0_rgba(74,59,50,0.2)] transition hover:scale-105 sm:text-xs ${
+                    isActive ? pin.activeBg : 'bg-[#FFFDF7]/95'
+                  }`}
+                >
+                  <span
+                    className={`h-2 w-2 rounded-full ${
+                      isSeen ? 'bg-[#65A30D]' : 'bg-[#F59E0B] animate-pulse'
+                    }`}
+                  />
+                  <span>{pin.label}</span>
+                </button>
+              );
+            })}
           </div>
 
           {/* Contextual Story Drawer */}
@@ -238,7 +207,7 @@ export const LittleWorld: React.FC<LittleWorldProps> = ({ onNavigate, skyMood })
               {activeHotspot === 'cottage' && (
                 <div className="pr-8">
                   <h2 className="font-display text-xl font-bold text-[#3B2F28]">
-                    Inside the Cottage — About Kavitha
+                    Inside the Cottage — Engineering Philosophy
                   </h2>
                   <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#574940]">
                     {PROFILE.summary}
@@ -249,7 +218,7 @@ export const LittleWorld: React.FC<LittleWorldProps> = ({ onNavigate, skyMood })
               {activeHotspot === 'pond' && (
                 <div className="pr-8">
                   <h2 className="font-display text-xl font-bold text-[#3B2F28]">
-                    Pond Ripples — Production Impact
+                    Pond Ripples — Measurable Impact
                   </h2>
                   <div className="mt-3 grid gap-3 sm:grid-cols-3">
                     <div className="rounded-2xl bg-[#FFF7D6] p-4">
@@ -277,7 +246,7 @@ export const LittleWorld: React.FC<LittleWorldProps> = ({ onNavigate, skyMood })
               {activeHotspot === 'meadow' && (
                 <div className="pr-8">
                   <h2 className="font-display text-xl font-bold text-[#3B2F28]">
-                    Tech Meadow — Core Engineering Stack
+                    Tech Meadow — Core Stack
                   </h2>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {[
@@ -307,9 +276,32 @@ export const LittleWorld: React.FC<LittleWorldProps> = ({ onNavigate, skyMood })
             </div>
           )}
         </div>
+
+        {/* Window Sill Quick-Launch Bar */}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
+          <p className="font-hand text-base font-bold text-[#3B2F28] sm:text-lg">
+            Welcome to my desk — play the pipeline puzzle or jump straight to my resume.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => onNavigate('game')}
+              className="pill-btn bg-[#FDE68A] px-4 py-1.5 text-xs sm:text-sm hover:bg-[#fcd965]"
+            >
+              <Gamepad2 size={15} /> Play Dispatch Desk
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('recruiter')}
+              className="pill-btn bg-[#CFE3C3] px-4 py-1.5 text-xs sm:text-sm hover:bg-[#bdd7ae]"
+            >
+              <Briefcase size={15} /> For Recruiters
+            </button>
+          </div>
+        </div>
       </section>
 
-      {/* 2. KINETIC PERSONAL BRAND MARQUEE RIBBON */}
+      {/* 2. KINETIC STACK MARQUEE */}
       <div className="overflow-hidden rounded-full border-2 border-[#4A3B32] bg-[#FFF8DB] py-2.5 shadow-[0_3px_0_rgba(74,59,50,0.08)]">
         <div className="animate-marquee flex items-center gap-6 whitespace-nowrap">
           {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
@@ -339,7 +331,7 @@ export const LittleWorld: React.FC<LittleWorldProps> = ({ onNavigate, skyMood })
               <img
                 src="/images/duck-mascot.jpg"
                 alt="Kavi the Duck holding buttered toast"
-                className="h-60 w-60 rounded-2xl object-cover"
+                className="h-56 w-56 rounded-2xl object-cover sm:h-60 sm:w-60"
               />
               {showToastPop && (
                 <span className="animate-bounce absolute right-6 top-6 rounded-full border border-[#4A3B32] bg-[#FDE68A] px-2.5 py-1 font-hand text-sm font-bold">
@@ -373,8 +365,8 @@ export const LittleWorld: React.FC<LittleWorldProps> = ({ onNavigate, skyMood })
             </h2>
 
             <p className="text-base leading-relaxed text-[#574940]">
-              I’m <strong>{PROFILE.name}</strong> — a Backend-focused Full Stack Engineer with 2+ years at{' '}
-              <strong>Tata Technologies Limited</strong>. I’ve been the sole architect of an enterprise finance platform (FinSight) serving 50+ concurrent users, optimizing PostgreSQL queries by ~40%, and shipping RAG-powered KPI insights.
+              I’m <strong>{PROFILE.name}</strong>, a Solution Developer at{' '}
+              <strong>Tata Technologies Limited</strong>. I love turning complex enterprise workflows—from multi-tenant RBAC and SQL optimization to RAG-assisted analytics—into reliable, joyful software.
             </p>
 
             <div className="flex flex-wrap justify-center gap-2.5 pt-1 md:justify-start">
@@ -414,86 +406,7 @@ export const LittleWorld: React.FC<LittleWorldProps> = ({ onNavigate, skyMood })
         </div>
       </section>
 
-      {/* 4. STORY SLIDES CAROUSEL */}
-      <section
-        ref={slidesReveal.ref}
-        className={`transition-all duration-700 ${
-          slidesReveal.visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-        }`}
-      >
-        <div className="overflow-hidden rounded-[30px] border-2 border-[#4A3B32] bg-[#FFFDF7] shadow-[0_6px_0_rgba(74,59,50,0.09)]">
-          <div
-            className="flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-            style={{ transform: `translateX(-${slideIdx * 100}%)` }}
-          >
-            {BRAND_SLIDES.map((slide) => (
-              <div
-                key={slide.tag}
-                className={`flex w-full shrink-0 flex-col justify-between gap-4 ${slide.bg} p-6 md:flex-row md:items-center md:p-9`}
-              >
-                <div className="max-w-xl space-y-2">
-                  <span
-                    className={`inline-block rounded-full ${slide.accent} px-3 py-0.5 font-mono-code text-[11px] font-bold text-[#3B2F28]`}
-                  >
-                    {slide.tag}
-                  </span>
-                  <h3 className="font-display text-2xl font-bold text-[#3B2F28] sm:text-3xl">
-                    {slide.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-[#574940] sm:text-base">
-                    {slide.body}
-                  </p>
-                </div>
-
-                <div className="shrink-0 rounded-2xl border-2 border-[#4A3B32] bg-[#FFFDF7] px-5 py-4 text-center shadow-[0_4px_0_rgba(74,59,50,0.1)]">
-                  <div className="font-mono-code text-[10px] font-bold uppercase tracking-wider text-[#6F5E54]">
-                    Verified Impact
-                  </div>
-                  <div className="mt-1 font-display text-base font-bold text-[#3B2F28] sm:text-lg">
-                    {slide.metric}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="flex items-center justify-between border-t-2 border-[#4A3B32]/15 bg-[#FFFDF7] px-5 py-3">
-            <button
-              type="button"
-              onClick={() =>
-                setSlideIdx((prev) => (prev - 1 + BRAND_SLIDES.length) % BRAND_SLIDES.length)
-              }
-              className="inline-flex cursor-pointer items-center gap-1 rounded-full px-3 py-1 font-display text-xs font-semibold text-[#574940] hover:bg-[#FAF6EB]"
-            >
-              <ChevronLeft size={15} /> Prev
-            </button>
-
-            <div className="flex items-center gap-2">
-              {BRAND_SLIDES.map((s, idx) => (
-                <button
-                  key={s.tag}
-                  type="button"
-                  onClick={() => setSlideIdx(idx)}
-                  aria-label={`Go to slide ${idx + 1}`}
-                  className={`h-2.5 cursor-pointer rounded-full transition-all duration-300 ${
-                    slideIdx === idx ? 'w-7 bg-[#4A3B32]' : 'w-2.5 bg-[#4A3B32]/25'
-                  }`}
-                />
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setSlideIdx((prev) => (prev + 1) % BRAND_SLIDES.length)}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-full px-3 py-1 font-display text-xs font-semibold text-[#574940] hover:bg-[#FAF6EB]"
-            >
-              Next <ChevronRight size={15} />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. THREE CONNECTED EXPERIENCES */}
+      {/* 4. THREE CONNECTED EXPERIENCES */}
       <section ref={cardsReveal.ref}>
         <div className="grid gap-5 md:grid-cols-3">
           {[
@@ -514,7 +427,7 @@ export const LittleWorld: React.FC<LittleWorldProps> = ({ onNavigate, skyMood })
               iconBg: 'bg-[#FFB5C8]',
               icon: <BookOpen size={20} />,
               title: 'My Storybook',
-              desc: 'Flip through FinSight Architecture Spotlight, Elite, FCATT, side projects & education.',
+              desc: 'Explore the FinSight Architecture Spotlight, Elite, FCATT, side projects & education.',
               cta: 'Open Storybook',
               ctaIcon: <ArrowRight size={15} />,
               delay: 'delay-100',
