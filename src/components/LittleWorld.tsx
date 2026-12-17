@@ -288,7 +288,7 @@ export const LittleWorld: React.FC<LittleWorldProps> = ({ onNavigate, skyMood })
               onClick={() => onNavigate('game')}
               className="pill-btn bg-[#FDE68A] px-4 py-1.5 text-xs sm:text-sm hover:bg-[#fcd965]"
             >
-              <Gamepad2 size={15} /> Play Memory Game
+              <Gamepad2 size={15} /> Play Toast Catcher
             </button>
             <button
               type="button"
@@ -415,9 +415,9 @@ export const LittleWorld: React.FC<LittleWorldProps> = ({ onNavigate, skyMood })
               bg: 'bg-[#FFFBEB]',
               iconBg: 'bg-[#FDE68A]',
               icon: <Gamepad2 size={20} />,
-              title: 'Cozy Memory Match',
-              desc: 'Flip matching pastel cards in a relaxing memory game to unlock 8 fun facts about me.',
-              cta: 'Play Memory Game',
+              title: "Kavi's Toast Catcher",
+              desc: 'Slide left & right to catch falling toast, berries, and stars while dodging muddy boots!',
+              cta: 'Play Toast Catcher',
               ctaIcon: <ArrowRight size={15} />,
               delay: 'delay-0',
             },

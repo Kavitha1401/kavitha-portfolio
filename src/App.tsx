@@ -25,7 +25,7 @@ export function App() {
     },
     {
       id: 'game',
-      label: 'Cozy Memory',
+      label: 'Toast Catcher',
       icon: <Gamepad2 size={16} />,
       activeBg: 'bg-[#FDE68A]',
     },
