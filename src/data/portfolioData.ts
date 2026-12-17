@@ -47,7 +47,7 @@ export const PROFILE = {
   linkedin: 'https://www.linkedin.com/in/b-kavitha-python-developer/',
   github: 'https://github.com/Kavitha1401',
   summary:
-    'Backend-focused Full Stack Software Engineer with 2+ years of experience building production REST APIs and data layers using Python (FastAPI) and PostgreSQL. Strong in API design, database schema design, query optimization, role-based access control (RBAC), and system design. Sole owner of an enterprise finance platform from architecture to production support for 50+ concurrent users.',
+    'Backend-focused Full Stack Software Engineer with 2.5+ years of experience building production REST APIs and data layers using Python (FastAPI) and PostgreSQL. Strong in API design, database schema design, query optimization, role-based access control (RBAC), and system design. Sole owner of an enterprise finance platform from architecture to production support for 50+ concurrent users.',
 };
 
 export const SKILL_GROUPS: SkillGroup[] = [

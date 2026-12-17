@@ -6,9 +6,37 @@ import { DuckGame } from './components/DuckGame';
 import { RecruiterView } from './components/RecruiterView';
 import { PROFILE } from './data/portfolioData';
 
+const APP_THEMES: Record<
+  SkyMood,
+  { pageBg: string; headerBg: string; footerBg: string; titleText: string; subText: string }
+> = {
+  day: {
+    pageBg: 'bg-[#FFFDF7]',
+    headerBg: 'border-[#4A3B32]/15 bg-[#FFFDF7]/95',
+    footerBg: 'border-[#4A3B32] bg-[#FFFDF7] text-[#574940]',
+    titleText: 'text-[#3B2F28]',
+    subText: 'text-[#6E5D53]',
+  },
+  sunset: {
+    pageBg: 'bg-[#FFF0EA]',
+    headerBg: 'border-[#4A3B32]/15 bg-[#FFF4EE]/95',
+    footerBg: 'border-[#4A3B32] bg-[#FFF4EE] text-[#574940]',
+    titleText: 'text-[#3B2F28]',
+    subText: 'text-[#7A5B47]',
+  },
+  night: {
+    pageBg: 'bg-[#242038]',
+    headerBg: 'border-[#FFFDF7]/15 bg-[#2D2846]/95',
+    footerBg: 'border-[#FFFDF7]/20 bg-[#2D2846] text-[#E2DDF5]',
+    titleText: 'text-[#FFFDF7]',
+    subText: 'text-[#C9C2E8]',
+  },
+};
+
 export function App() {
   const [view, setView] = useState<ViewMode>('world');
   const [skyMood, setSkyMood] = useState<SkyMood>('day');
+  const theme = APP_THEMES[skyMood];
 
   const navItems: { id: ViewMode; label: string; icon: React.ReactNode; activeBg: string }[] = [
     {
@@ -43,9 +71,9 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFDF7] flex flex-col">
+    <div className={`min-h-screen ${theme.pageBg} flex flex-col transition-colors duration-500`}>
       {/* Top Pill Navigation */}
-      <header className="no-print sticky top-0 z-40 border-b-2 border-[#4A3B32]/15 bg-[#FFFDF7]/95 backdrop-blur-sm">
+      <header className={`no-print sticky top-0 z-40 border-b-2 ${theme.headerBg} backdrop-blur-sm transition-colors duration-500`}>
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <button
             type="button"
@@ -60,42 +88,40 @@ export function App() {
               />
             </div>
             <div>
-              <div className="font-display text-lg font-bold leading-none text-[#3D312A]">
+              <div className={`font-display text-lg font-bold leading-none ${theme.titleText}`}>
                 {PROFILE.shortName}’s Little World
               </div>
-              <div className="font-hand text-xs text-[#6E5D53]">
+              <div className={`font-hand text-xs ${theme.subText}`}>
                 Backend & Full Stack Engineer
               </div>
             </div>
           </button>
 
           <div className="flex flex-wrap items-center gap-2">
-            {/* Sky Mood Switcher */}
-            {view === 'world' && (
-              <div className="hidden sm:inline-flex items-center gap-1 rounded-full border border-[#4A3B32]/25 bg-[#FAF5E8] p-1">
-                {(
-                  [
-                    { id: 'day', icon: <Sun size={13} />, label: 'Day' },
-                    { id: 'sunset', icon: <Sunrise size={13} />, label: 'Sunset' },
-                    { id: 'night', icon: <Moon size={13} />, label: 'Night' },
-                  ] as const
-                ).map((m) => (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => setSkyMood(m.id)}
-                    title={`Switch sky to ${m.label}`}
-                    className={`cursor-pointer rounded-full p-1.5 transition ${
-                      skyMood === m.id
-                        ? 'bg-[#FFFDF7] text-[#3B2F28] shadow-sm'
-                        : 'text-[#6F5E54] hover:text-[#3B2F28]'
-                    }`}
-                  >
-                    {m.icon}
-                  </button>
-                ))}
-              </div>
-            )}
+            {/* Global Theme Switcher (Day / Sunset / Night) */}
+            <div className="inline-flex items-center gap-1 rounded-full border border-[#4A3B32]/30 bg-[#FAF5E8] p-1">
+              {(
+                [
+                  { id: 'day', icon: <Sun size={13} />, label: 'Day' },
+                  { id: 'sunset', icon: <Sunrise size={13} />, label: 'Sunset' },
+                  { id: 'night', icon: <Moon size={13} />, label: 'Night' },
+                ] as const
+              ).map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => setSkyMood(m.id)}
+                  title={`Switch theme to ${m.label}`}
+                  className={`cursor-pointer rounded-full p-1.5 transition ${
+                    skyMood === m.id
+                      ? 'bg-[#FDE68A] text-[#3B2F28] shadow-sm'
+                      : 'text-[#6F5E54] hover:text-[#3B2F28]'
+                  }`}
+                >
+                  {m.icon}
+                </button>
+              ))}
+            </div>
 
             <nav className="flex flex-wrap items-center gap-1.5">
               {navItems.map((item) => {
@@ -108,7 +134,9 @@ export function App() {
                     className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 font-display text-xs font-medium transition sm:text-sm ${
                       isActive
                         ? `${item.activeBg} border-2 border-[#4A3B32] shadow-[0_2px_0_rgba(74,59,50,0.16)] text-[#3B2F28]`
-                        : 'border-2 border-transparent text-[#574940] hover:bg-[#FAF5E8] hover:text-[#3B2F28]'
+                        : skyMood === 'night'
+                          ? 'border-2 border-transparent text-[#E2DDF5] hover:bg-[#FFFDF7]/10 hover:text-[#FFFDF7]'
+                          : 'border-2 border-transparent text-[#574940] hover:bg-[#FAF5E8] hover:text-[#3B2F28]'
                     }`}
                   >
                     {item.icon}
@@ -130,8 +158,8 @@ export function App() {
       </main>
 
       {/* Cozy Footer */}
-      <footer className="no-print border-t-[2.5px] border-[#4A3B32] bg-[#FFFDF7] py-5">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 text-xs font-semibold text-[#574940]">
+      <footer className={`no-print border-t-[2.5px] ${theme.footerBg} py-5 transition-colors duration-500`}>
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 text-xs font-semibold">
           <div className="flex items-center gap-2">
             <span>🦆</span>
             <span>
@@ -143,7 +171,7 @@ export function App() {
               href={PROFILE.github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 text-[#3D312A] hover:underline"
+              className={`inline-flex items-center gap-1 hover:underline ${theme.titleText}`}
             >
               <Github size={13} /> GitHub
             </a>
@@ -151,19 +179,19 @@ export function App() {
               href={PROFILE.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 text-[#3D312A] hover:underline"
+              className={`inline-flex items-center gap-1 hover:underline ${theme.titleText}`}
             >
               <Linkedin size={13} /> LinkedIn
             </a>
             <a
               href={`mailto:${PROFILE.email}`}
-              className="inline-flex items-center gap-1 text-[#3D312A] hover:underline"
+              className={`inline-flex items-center gap-1 hover:underline ${theme.titleText}`}
             >
               <Mail size={13} /> {PROFILE.email}
             </a>
             <a
               href={`tel:${PROFILE.phone}`}
-              className="inline-flex items-center gap-1 text-[#3D312A] hover:underline"
+              className={`inline-flex items-center gap-1 hover:underline ${theme.titleText}`}
             >
               <Phone size={13} /> {PROFILE.phone}
             </a>

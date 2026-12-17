@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Copy, Github, Linkedin, Mail, MapPin, Phone, Printer } from 'lucide-react';
+import { Check, Copy, FileDown, Github, Linkedin, Mail, MapPin, Phone, Printer } from 'lucide-react';
 import {
   CERTIFICATIONS,
   EDUCATION,
@@ -39,12 +39,19 @@ export const RecruiterView: React.FC = () => {
             {copied ? <Check size={14} /> : <Copy size={14} />}
             {copied ? 'Email Copied!' : 'Copy Email'}
           </button>
+          <a
+            href="/B_Kavitha_Resume.pdf"
+            download="B_Kavitha_Resume.pdf"
+            className="pill-btn bg-[#FFB5C8] text-xs no-underline"
+          >
+            <FileDown size={14} /> Download Resume
+          </a>
           <button
             type="button"
             onClick={() => window.print()}
             className="pill-btn bg-[#FDE68A] text-xs"
           >
-            <Printer size={14} /> Print / Save PDF
+            <Printer size={14} /> Print
           </button>
         </div>
       </div>
@@ -105,7 +112,7 @@ export const RecruiterView: React.FC = () => {
         {/* Key Impact Metrics */}
         <section className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {[
-            { num: '2+ yrs', label: 'Production Backend' },
+            { num: '2.5+ yrs', label: 'Production Backend' },
             { num: '~40%', label: 'Query Speedup (FinSight)' },
             { num: '~65%', label: 'Less Manual Analysis (RAG)' },
             { num: '200+', label: 'Employees Served (Elite)' },

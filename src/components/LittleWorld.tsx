@@ -280,7 +280,7 @@ export const LittleWorld: React.FC<LittleWorldProps> = ({ onNavigate, skyMood })
         {/* Window Sill Quick-Launch Bar */}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
           <p className="font-hand text-base font-bold text-[#3B2F28] sm:text-lg">
-            Welcome to my desk — play the pipeline puzzle or jump straight to my resume.
+            Welcome to my desk — catch some toast with Kavi or jump straight to my resume.
           </p>
           <div className="flex flex-wrap gap-2">
             <button
@@ -386,13 +386,13 @@ export const LittleWorld: React.FC<LittleWorldProps> = ({ onNavigate, skyMood })
               >
                 <Linkedin size={14} /> LinkedIn
               </a>
-              <button
-                type="button"
-                onClick={() => onNavigate('recruiter')}
-                className="pill-btn bg-[#CFE3C3] text-xs sm:text-sm"
+              <a
+                href="/B_Kavitha_Resume.pdf"
+                download="B_Kavitha_Resume.pdf"
+                className="pill-btn bg-[#CFE3C3] text-xs sm:text-sm no-underline"
               >
-                <FileDown size={14} /> Resume / PDF
-              </button>
+                <FileDown size={14} /> Download Resume
+              </a>
               <button
                 type="button"
                 onClick={copyEmail}
