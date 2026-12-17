@@ -105,23 +105,24 @@ export const DuckGame: React.FC = () => {
     const particles: Particle[] = [];
 
     let nextId = 1;
-    let spawnTimer = 20;
+    let spawnTimer = 0.4; // seconds
     let localScore = 0;
     let localCombo = 1;
     let localLives = 3;
     let factCursor = 0;
-    let tick = 0;
+    let elapsed = 0;
+    let lastTime = performance.now();
     let animId = 0;
 
     const spawnBurst = (x: number, y: number, color: string, count = 12) => {
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + Math.random() * 0.3;
-        const spd = 1.6 + Math.random() * 3.2;
+        const spd = 70 + Math.random() * 130;
         particles.push({
           x,
           y,
           vx: Math.cos(angle) * spd,
-          vy: Math.sin(angle) * spd - 1,
+          vy: Math.sin(angle) * spd - 45,
           color,
           size: 3 + Math.random() * 3,
           life: 1,
@@ -166,7 +167,7 @@ export const DuckGame: React.FC = () => {
       ctx.translate(duck.x + duck.w / 2, duck.y + duck.h / 2);
       ctx.scale(duck.facing, 1);
 
-      if (duck.invuln > 0 && Math.floor(duck.invuln / 4) % 2 === 0) {
+      if (duck.invuln > 0 && Math.floor(duck.invuln * 14) % 2 === 0) {
         ctx.globalAlpha = 0.5;
       }
 
@@ -234,25 +235,28 @@ export const DuckGame: React.FC = () => {
       ctx.restore();
     };
 
-    const loop = () => {
-      tick += 1;
-      if (duck.invuln > 0) duck.invuln -= 1;
+    const loop = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+      elapsed += dt;
 
-      // Move duck via keyboard or mouse/touch pointer
+      if (duck.invuln > 0) duck.invuln = Math.max(0, duck.invuln - dt);
+
+      // Frame-rate-independent movement
       if (pointerXRef.current !== null) {
         const targetX = pointerXRef.current - duck.w / 2;
         const dx = targetX - duck.x;
         if (Math.abs(dx) > 1.5) {
           duck.facing = dx > 0 ? 1 : -1;
-          duck.x += dx * 0.25;
+          duck.x += dx * (1 - Math.exp(-14 * dt));
         }
       } else {
         if (keysRef.current.left) {
-          duck.x -= 6.5;
+          duck.x -= 420 * dt;
           duck.facing = -1;
         }
         if (keysRef.current.right) {
-          duck.x += 6.5;
+          duck.x += 420 * dt;
           duck.facing = 1;
         }
       }
@@ -260,12 +264,12 @@ export const DuckGame: React.FC = () => {
       if (duck.x < 10) duck.x = 10;
       if (duck.x > W - duck.w - 10) duck.x = W - duck.w - 10;
 
-      // Active gameplay spawning & collisions
+      // Active gameplay spawning & collisions (in pixels/sec)
       if (gameState === 'playing') {
-        spawnTimer -= 1;
+        spawnTimer -= dt;
         if (spawnTimer <= 0) {
-          const speedBoost = Math.min(localScore / 180, 2.2);
-          spawnTimer = Math.max(20, 40 - Math.floor(localScore / 80));
+          const speedBoost = Math.min(localScore * 0.12, 70);
+          spawnTimer = Math.max(0.72, 1.15 - localScore * 0.0008);
 
           const roll = Math.random();
           let kind: ItemKind = 'toast';
@@ -275,31 +279,31 @@ export const DuckGame: React.FC = () => {
 
           items.push({
             id: nextId++,
-            x: 34 + Math.random() * (W - 68),
-            y: -24,
-            vy: 2.5 + Math.random() * 1.4 + speedBoost,
+            x: 38 + Math.random() * (W - 76),
+            y: -26,
+            vy: 115 + Math.random() * 40 + speedBoost,
             kind,
             rot: 0,
-            vRot: (Math.random() - 0.5) * 0.06,
+            vRot: (Math.random() - 0.5) * 1.4,
           });
         }
 
         for (let i = items.length - 1; i >= 0; i--) {
           const it = items[i];
-          it.y += it.vy;
-          it.rot += it.vRot;
+          it.y += it.vy * dt;
+          it.rot += it.vRot * dt;
 
           // Catch check
           const caught =
-            it.y + 14 >= duck.y - 6 &&
-            it.y - 14 <= duck.y + duck.h &&
-            it.x + 14 >= duck.x &&
-            it.x - 14 <= duck.x + duck.w;
+            it.y + 18 >= duck.y - 6 &&
+            it.y - 18 <= duck.y + duck.h &&
+            it.x + 18 >= duck.x &&
+            it.x - 18 <= duck.x + duck.w;
 
           if (caught) {
             if (it.kind === 'boot') {
-              if (duck.invuln === 0) {
-                duck.invuln = 45;
+              if (duck.invuln <= 0) {
+                duck.invuln = 0.9;
                 localCombo = 1;
                 localLives -= 1;
                 setCombo(1);
@@ -390,9 +394,9 @@ export const DuckGame: React.FC = () => {
       ctx.fill();
 
       // Clouds
-      drawCloud(70 + Math.sin(tick * 0.015) * 14, 52, 0.9);
-      drawCloud(320 + Math.cos(tick * 0.012) * 16, 42, 0.8);
-      drawCloud(530 + Math.sin(tick * 0.018) * 10, 68, 0.75);
+      drawCloud(70 + Math.sin(elapsed * 0.9) * 14, 52, 0.9);
+      drawCloud(320 + Math.cos(elapsed * 0.7) * 16, 42, 0.8);
+      drawCloud(530 + Math.sin(elapsed * 1.0) * 10, 68, 0.75);
 
       // Distant Hills
       ctx.fillStyle = '#B6D286';
@@ -430,11 +434,11 @@ export const DuckGame: React.FC = () => {
         ctx.strokeStyle = '#4A3B32';
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.arc(0, 0, 17, 0, Math.PI * 2);
+        ctx.arc(0, 0, 20, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
 
-        ctx.font = '18px sans-serif';
+        ctx.font = '21px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         const glyph =
@@ -455,10 +459,10 @@ export const DuckGame: React.FC = () => {
       // Draw Particles
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.1;
-        p.life -= 0.035;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vy += 240 * dt;
+        p.life -= 1.8 * dt;
         if (p.life <= 0) {
           particles.splice(i, 1);
           continue;
@@ -474,8 +478,8 @@ export const DuckGame: React.FC = () => {
       // Draw Floating Popups
       for (let i = popups.length - 1; i >= 0; i--) {
         const pop = popups[i];
-        pop.y -= 1.1;
-        pop.life -= 0.025;
+        pop.y -= 48 * dt;
+        pop.life -= 1.2 * dt;
         if (pop.life <= 0) {
           popups.splice(i, 1);
           continue;
