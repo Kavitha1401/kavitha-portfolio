@@ -1,0 +1,285 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #fffdf7;
+  --paper: #faf6eb;
+  --butter: #fde68a;
+  --butter-soft: #fff7d6;
+  --sage: #cfe3c3;
+  --meadow: #c5de9d;
+  --meadow-deep: #a9cb7a;
+  --baby-blue: #d6ecff;
+  --pink: #ffb5c8;
+  --pink-soft: #ffe8ef;
+  --peach: #ffd8be;
+  --ink: #3b2f28;
+  --ink-soft: #6f5e54;
+  --border-ink: #4a3b32;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+}
+
+.font-hand {
+  font-family: 'Patrick Hand', cursive;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Selective Gingham & Grid Paper Textures (used as frames/accents, not everywhere) */
+.bg-gingham-frame {
+  background-color: #fff9df;
+  background-image:
+    linear-gradient(90deg, rgba(253, 224, 130, 0.38) 50%, transparent 50%),
+    linear-gradient(rgba(253, 224, 130, 0.38) 50%, transparent 50%);
+  background-size: 24px 24px;
+}
+
+.bg-grid-paper {
+  background-color: #fffdf8;
+  background-image:
+    linear-gradient(to right, rgba(235, 198, 135, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(235, 198, 135, 0.24) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Editorial Scrapbook Card — lighter, cleaner, less boxy */
+.story-card {
+  background: var(--cream);
+  border: 2px solid var(--border-ink);
+  border-radius: 24px;
+  box-shadow: 0 4px 0 rgba(74, 59, 50, 0.09);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.story-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 rgba(74, 59, 50, 0.12);
+}
+
+/* Soft Washi Tape */
+.washi-tape {
+  position: relative;
+}
+
+.washi-tape::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 68px;
+  height: 18px;
+  background: rgba(255, 181, 200, 0.72);
+  border-left: 2px dashed rgba(255, 255, 255, 0.75);
+  border-right: 2px dashed rgba(255, 255, 255, 0.75);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.washi-tape-blue::before {
+  background: rgba(186, 224, 255, 0.8);
+  transform: translateX(-50%) rotate(2deg);
+}
+
+.washi-tape-yellow::before {
+  background: rgba(253, 230, 138, 0.85);
+  transform: translateX(-50%) rotate(-1.5deg);
+}
+
+/* Pill Buttons — soft tactile feel */
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 2px solid var(--border-ink);
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 500;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  box-shadow: 0 3px 0 rgba(74, 59, 50, 0.16);
+  color: var(--ink);
+  background: var(--cream);
+}
+
+.pill-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 rgba(74, 59, 50, 0.2);
+}
+
+.pill-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgba(74, 59, 50, 0.16);
+}
+
+/* Interactive Hotspot Pulse */
+@keyframes softPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes driftCloud {
+  0% {
+    transform: translateX(-10px);
+  }
+  50% {
+    transform: translateX(16px);
+  }
+  100% {
+    transform: translateX(-10px);
+  }
+}
+
+@keyframes duckBob {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-1.2deg);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes pageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-soft-pulse {
+  animation: softPulse 2.8s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.2s ease-in-out infinite;
+}
+
+.animate-drift-cloud {
+  animation: driftCloud 12s ease-in-out infinite;
+}
+
+.animate-duck-bob {
+  animation: duckBob 2.8s ease-in-out infinite;
+}
+
+.animate-pop-in {
+  animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-page-enter {
+  animation: pageEnter 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-slide-left {
+  animation: slideInLeft 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-slide-right {
+  animation: slideInRight 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+  }
+}
