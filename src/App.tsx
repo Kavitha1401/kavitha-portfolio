@@ -25,7 +25,7 @@ export function App() {
     },
     {
       id: 'game',
-      label: 'Dispatch Desk',
+      label: 'Cozy Memory',
       icon: <Gamepad2 size={16} />,
       activeBg: 'bg-[#FDE68A]',
     },
