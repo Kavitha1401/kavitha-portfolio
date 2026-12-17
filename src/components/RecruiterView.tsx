@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Copy, Mail, MapPin, Phone, Printer } from 'lucide-react';
+import { Check, Copy, Github, Linkedin, Mail, MapPin, Phone, Printer } from 'lucide-react';
 import {
   CERTIFICATIONS,
   EDUCATION,
@@ -74,6 +74,22 @@ export const RecruiterView: React.FC = () => {
               className="inline-flex items-center gap-1.5 text-[#3D312A] hover:underline"
             >
               <Mail size={14} /> {PROFILE.email}
+            </a>
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-[#3D312A] hover:underline"
+            >
+              <Github size={14} /> GitHub
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-[#3D312A] hover:underline"
+            >
+              <Linkedin size={14} /> LinkedIn
             </a>
           </div>
         </header>

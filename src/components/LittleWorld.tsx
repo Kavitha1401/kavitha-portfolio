@@ -7,8 +7,10 @@ import {
   ChevronLeft,
   ChevronRight,
   Copy,
+  FileDown,
   Gamepad2,
-  Mail,
+  Github,
+  Linkedin,
   MapPin,
   Sparkles,
   X,
@@ -342,20 +344,37 @@ export const LittleWorld: React.FC<LittleWorldProps> = ({ onNavigate, skyMood })
           </p>
 
           <div className="flex flex-wrap justify-center gap-2.5 pt-1 md:justify-start">
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noreferrer"
+              className="pill-btn bg-[#FFFDF7] text-xs sm:text-sm no-underline"
+            >
+              <Github size={14} /> GitHub
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="pill-btn bg-[#EBF6FF] text-xs sm:text-sm no-underline"
+            >
+              <Linkedin size={14} /> LinkedIn
+            </a>
+            <button
+              type="button"
+              onClick={() => onNavigate('recruiter')}
+              className="pill-btn bg-[#CFE3C3] text-xs sm:text-sm"
+            >
+              <FileDown size={14} /> Resume / PDF
+            </button>
             <button
               type="button"
               onClick={copyEmail}
               className="pill-btn bg-[#FFF7D6] text-xs sm:text-sm"
             >
               {copiedEmail ? <Check size={14} /> : <Copy size={14} />}
-              {copiedEmail ? 'Email Copied!' : PROFILE.email}
+              {copiedEmail ? 'Email Copied!' : 'Copy Email'}
             </button>
-            <a
-              href={`mailto:${PROFILE.email}`}
-              className="pill-btn bg-[#FFE8EF] text-xs sm:text-sm no-underline"
-            >
-              <Mail size={14} /> Say Hello
-            </a>
           </div>
         </div>
       </section>

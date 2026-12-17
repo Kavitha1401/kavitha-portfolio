@@ -10,6 +10,34 @@ import {
 import { FlowerSvg } from './Illustrations';
 
 type Chapter = 'origin' | 'experience' | 'projects' | 'skills';
+type ArchTab = 'rbac' | 'postgres' | 'rag';
+
+const ARCH_SPOTLIGHT: Record<
+  ArchTab,
+  { label: string; flow: string[]; summary: string; badge: string }
+> = {
+  rbac: {
+    label: 'Async FastAPI + RBAC',
+    flow: ['React UI', 'FastAPI Async Router', 'Org + Project RBAC Guard', 'SQLAlchemy ORM'],
+    summary:
+      'Enforces organization- and project-level permissions across 6 Lines of Business, with audit logging, user invitation, and freeze-window workflows.',
+    badge: '20+ REST APIs · 50+ Concurrent Users',
+  },
+  postgres: {
+    label: 'PostgreSQL Optimization',
+    flow: ['Forecast Query', 'Redesigned Schema', 'Indexed Joins & Aggregation', 'KPI Payload'],
+    summary:
+      'Eliminated redundant joins and normalized forecast/variance tables, improving average query performance by ~40% under concurrent load.',
+    badge: '~40% Faster Queries',
+  },
+  rag: {
+    label: 'Azure OpenAI + RAG',
+    flow: ['Quarterly Variance Data', 'Context Retrieval', 'Azure OpenAI Prompt', 'Executive KPI Summary'],
+    summary:
+      'Auto-generates plain-English financial insights directly for KPI dashboards, cutting manual quarterly analysis by ~65%.',
+    badge: '~65% Less Manual Analysis',
+  },
+};
 
 const CARD_SURFACE: Record<string, string> = {
   pink: 'bg-[#FFF3F6]',
@@ -21,6 +49,7 @@ const CARD_SURFACE: Record<string, string> = {
 
 export const Storybook: React.FC = () => {
   const [chapter, setChapter] = useState<Chapter>('experience');
+  const [archTab, setArchTab] = useState<ArchTab>('rbac');
 
   const tabs: { id: Chapter; label: string; emoji: string; bg: string }[] = [
     { id: 'experience', label: 'Ch. 1: Experience', emoji: '💼', bg: 'bg-[#FFB5C8]' },
@@ -97,6 +126,58 @@ export const Storybook: React.FC = () => {
               </div>
 
               <div className="space-y-6">
+                {/* Interactive Architecture Spotlight for FinSight */}
+                <div className="story-card bg-[#FFFDF7] p-5 md:p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <span className="rounded-full bg-[#CFE3C3] px-3 py-0.5 font-mono-code text-[11px] font-bold text-[#3B2F28]">
+                        ARCHITECTURE SPOTLIGHT · FINSIGHT
+                      </span>
+                      <h4 className="mt-1.5 font-display text-lg font-bold text-[#3B2F28]">
+                        How FinSight Works Under the Hood
+                      </h4>
+                    </div>
+                    <span className="rounded-full bg-[#FFF7D6] px-3 py-1 font-display text-xs font-bold text-[#3B2F28]">
+                      {ARCH_SPOTLIGHT[archTab].badge}
+                    </span>
+                  </div>
+
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {(Object.keys(ARCH_SPOTLIGHT) as ArchTab[]).map((key) => (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => setArchTab(key)}
+                        className={`cursor-pointer rounded-full border-2 px-3.5 py-1 font-display text-xs font-semibold transition ${
+                          archTab === key
+                            ? 'border-[#4A3B32] bg-[#FDE68A] text-[#3B2F28]'
+                            : 'border-[#4A3B32]/20 bg-[#FAF6EB] text-[#574940] hover:bg-[#FFF7D6]'
+                        }`}
+                      >
+                        {ARCH_SPOTLIGHT[key].label}
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Visual Request Flow */}
+                  <div className="mt-4 flex flex-wrap items-center gap-2">
+                    {ARCH_SPOTLIGHT[archTab].flow.map((node, i, arr) => (
+                      <React.Fragment key={node}>
+                        <span className="rounded-xl border border-[#4A3B32] bg-[#FAF6EB] px-3 py-1.5 font-mono-code text-xs font-semibold text-[#3B2F28]">
+                          {node}
+                        </span>
+                        {i < arr.length - 1 && (
+                          <span className="font-bold text-[#6F5E54]">→</span>
+                        )}
+                      </React.Fragment>
+                    ))}
+                  </div>
+
+                  <p className="mt-3 text-sm leading-relaxed text-[#574940]">
+                    {ARCH_SPOTLIGHT[archTab].summary}
+                  </p>
+                </div>
+
                 {EXPERIENCE.projects.map((proj, idx) => (
                   <article
                     key={proj.id}

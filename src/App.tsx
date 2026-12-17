@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BookOpen, Briefcase, Gamepad2, Home, Mail, Moon, Phone, Sun, Sunrise } from 'lucide-react';
+import { BookOpen, Briefcase, Gamepad2, Github, Home, Linkedin, Mail, Moon, Phone, Sun, Sunrise } from 'lucide-react';
 import { LittleWorld, SkyMood, ViewMode } from './components/LittleWorld';
 import { Storybook } from './components/Storybook';
 import { DuckGame } from './components/DuckGame';
@@ -139,6 +139,22 @@ export function App() {
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-4">
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-[#3D312A] hover:underline"
+            >
+              <Github size={13} /> GitHub
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-[#3D312A] hover:underline"
+            >
+              <Linkedin size={13} /> LinkedIn
+            </a>
             <a
               href={`mailto:${PROFILE.email}`}
               className="inline-flex items-center gap-1 text-[#3D312A] hover:underline"
