@@ -25,7 +25,7 @@ export function App() {
     },
     {
       id: 'game',
-      label: "Duck's Adventure",
+      label: 'Dispatch Desk',
       icon: <Gamepad2 size={16} />,
       activeBg: 'bg-[#FDE68A]',
     },
